@@ -67,7 +67,7 @@
         "prettier": "^3.5.2",
         "prettier-plugin-organize-imports": "^4.0.0",
         "supertest": "^7.1.1",
-        "testcontainers": "^10.17.2",
+        "testcontainers": "^11.7.2",
         "ts-jest": "^29.3.4",
         "ts-node": "10.9.2",
         "tsconfig-paths": "^4.2.0",
