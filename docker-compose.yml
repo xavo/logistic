@@ -1,0 +1,43 @@
+services:
+    mongodb:
+        image: mongo:7
+        container_name: logistic-mongodb
+        environment:
+            - MONGO_INITDB_ROOT_USERNAME=${MONGO_ROOT_USERNAME}
+            - MONGO_INITDB_ROOT_PASSWORD=${MONGO_ROOT_PASSWORD}
+            - MONGO_INITDB_DATABASE=${MONGO_DATABASE}
+        ports:
+            - '27017:27017'
+        networks:
+            - logistic-network
+        volumes:
+            - ./etc/mongodb/data:/data/db
+            - ./etc/mongodb/init:/docker-entrypoint-initdb.d
+        command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+
+    localstack:
+        image: localstack/localstack:latest
+        container_name: logistic-localstack
+        ports:
+            - '4566:4566'
+            - '4510-4559:4510-4559'
+        environment:
+            - SERVICES=sqs,s3
+            - DEBUG=${DEBUG:-0}
+            - DOCKER_HOST=unix:///var/run/docker.sock
+            - AWS_DEFAULT_REGION=${AWS_REGION}
+            - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+            - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+            - SQS_QUEUE=${SQS_QUEUE}
+            - SQS_QUEUE_URL=${SQS_QUEUE_URL}
+            - SQS_NUM_MAX_MESSAGES=${SQS_NUM_MAX_MESSAGES}
+            - SQS_WAIT_TIME_SECONDS=${SQS_WAIT_TIME_SECONDS}
+            - SQS_MAX_WORKERS=${SQS_MAX_WORKERS}
+        volumes:
+            - '/var/run/docker.sock:/var/run/docker.sock'
+            - './etc/localstack:/etc/localstack/init/ready.d'
+        networks:
+            - logistic-network
+networks:
+    logistic-network:
+        driver: bridge

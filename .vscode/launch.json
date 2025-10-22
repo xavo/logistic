@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug Nest Framework",
+            "runtimeExecutable": "${workspaceFolder}/api/node_modules/.bin/nest",
+            "args": ["start", "--inspect"],
+            "runtimeArgs": ["-r", "tsconfig-paths/register"],
+            "sourceMaps": true,
+            "restart": true,
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "cwd": "${workspaceFolder}/api"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Jest API Debugger",
+            "program": "${workspaceFolder}/api/node_modules/jest/bin/jest",
+            "args": ["--runInBand"],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "cwd": "${workspaceFolder}/api"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Vitest WebApp Debugger",
+            "autoAttachChildProcesses": true,
+            "skipFiles": ["<node_internals>/**", "**/node_modules/**"],
+            "program": "${workspaceRoot}/webapp/node_modules/vitest/vitest.mjs",
+            "args": ["run"],
+            "smartStep": true,
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/webapp"
+        }
+    ]
+}

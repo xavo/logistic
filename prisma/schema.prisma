@@ -1,0 +1,40 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Health {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  @@map("health")
+}
+
+model shipping_provider {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  cost_europe    Float
+  cost_worldwide Float
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime? @updatedAt
+  orders         order[]
+
+  @@map("shipping_provider")
+}
+
+model order {
+  id                   String            @id @default(auto()) @map("_id") @db.ObjectId
+  status               String
+  tracking_number      String
+  shipping_provider_id String            @db.ObjectId
+  address              String
+  country              String
+  shipping_provider    shipping_provider @relation(fields: [shipping_provider_id], references: [id])
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime?         @updatedAt
+
+  @@map("order")
+}
