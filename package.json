@@ -75,7 +75,7 @@
         "typescript": "5.8.3",
         "vite": "^6.3.5",
         "vite-tsconfig-paths": "^5.1.4",
-        "vitest": "^3.0.7"
+        "vitest": "^4.0.3"
     },
     "dependencies": {
         "@aws-sdk/client-sqs": "^3.777.0",
