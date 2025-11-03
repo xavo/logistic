@@ -89,7 +89,7 @@
         "@types/aws-sdk": "^0.0.42",
         "@types/source-map-support": "^0.5.7",
         "axios": "^1.8.4",
-        "bcrypt": "^5.1.1",
+        "bcrypt": "^6.0.0",
         "dotenv": "^16.4.7",
         "env-var": "^7.5.0",
         "express-session": "^1.18.1",
